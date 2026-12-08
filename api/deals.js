@@ -11,6 +11,7 @@ const endpoint = 'https://'+ 'generativelanguage.'  + 'googleapis.com' + '/v1bet
     body: JSON.stringify({
     contents: [{ parts: [{ text: prompt }] }],
     tools: [{ google_search: {{} }]
+    })
 });
 const data = await response.json();
 const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
