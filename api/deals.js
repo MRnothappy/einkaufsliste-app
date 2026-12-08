@@ -10,7 +10,7 @@ const endpoint = 'https://'+ 'generativelanguage.'  + 'googleapis.com' + '/v1bet
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
     contents: [{ parts: [{ text: prompt }] }],
-    tools: [{ google_search: {{} }]
+    tools: [{ google_search: {} }]
     })
 });
 const data = await response.json();
