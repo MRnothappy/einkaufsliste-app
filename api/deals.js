@@ -1,10 +1,6 @@
 export default async function handler(req, res) {
 const { plz } = req.query;
 const apiKey = process.env.GEMINI_API_KEY;
-if (!plz || !/^\d{5}$/.test(plz)) {
-return res.status(400).json({ error: 'Ungueltige PLZ' });
-}
-if (!apiKey) {
-return res.status(500).json({ error: 'GEMINI_API_KEY fehlt' });
-}
-const prompt = Suche im Internet nach den aktuell gültigen Supermarkt-Prospekt-Angeboten für diese Woche in Deutschland für die Postleitzahl ${plz} für folgende 5 Märkte: ALDI Süd, HIT, Edeka, Netto, Rewe. Liste möglichst viele konkrete Lebensmittel- und Drogerie-Angebote mit Produktname und Angebotspreis auf. Antworte ausschließlich mit einem gültigen JSON-Array ohne Markdown-Blöcke in diesem exakten Format: [{"store_name": "Rewe", "product_name": "Kerrygold Extra Butter", "price": "1,79 €"}];
+if (!plz) return res.status(400).json({ error: 'PLZ fehlt' });
+if (!apiKey) return res.status(500).json({ error: 'GEMINI_API_KEY fehlt in Vercel' });
+const prompt = Suche die aktuellen Supermarkt-Angebote dieser Woche fuer die Postleitzahl ${plz} in Deutschland fuer diese 5 Maerkte: ALDI Sued, HIT, Edeka, Netto, Rewe. Antworte ausschliesslich mit einer reinen JSON-Liste ohne Erklaerungen im Format: [{"store_name": "Rewe", "product_name": "Produktname", "price": "1,99 EUR"}];
