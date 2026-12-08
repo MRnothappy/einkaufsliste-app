@@ -17,5 +17,5 @@ const data = await response.json();
 const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
 const match = raw.match(/\[[\s\S]*\]/);
 const deals = match ? JSON.parse(match[0]) : [];
-return res.status(200).json({ deals });
+return res.status(200).json({ deals, debug: data });
 }
