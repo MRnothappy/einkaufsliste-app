@@ -17,14 +17,6 @@ interface Deal {
 const CATEGORIES = ['Obst & Gemüse', 'Kühlregal', 'Trockensortiment', 'Drogerie', 'Sonstiges'];
 const STORES = ['Alle', 'ALDI Süd', 'HIT', 'Edeka', 'Netto', 'Rewe'];
 
-const STORE_QUERIES = [
-  { appName: 'ALDI Süd', query: 'aldi-sued', match: 'aldi' },
-  { appName: 'HIT', query: 'hit', match: 'hit' },
-  { appName: 'Edeka', query: 'edeka', match: 'edeka' },
-  { appName: 'Netto', query: 'netto-marken-discount', match: 'netto' },
-  { appName: 'Rewe', query: 'rewe', match: 'rewe' },
-];
-
 export default function App() {
   const [items, setItems] = useState<Item[]>([]);
   const [deals, setDeals] = useState<Deal[]>([]);
@@ -50,7 +42,6 @@ export default function App() {
     };
   }, []);
 
-  // Lädt automatisch die Angebote, sobald eine gültige 5-stellige PLZ eingegeben wird
   useEffect(() => {
     if (/^\d{5}$/.test(zipCode)) {
       localStorage.setItem('user_zip', zipCode);
@@ -66,7 +57,7 @@ export default function App() {
     if (data) setItems(data);
   }
 
-    async function fetchLiveDeals(plz: string) {
+  async function fetchLiveDeals(plz: string) {
     setLoadingDeals(true);
     setDealStatus('Suche aktuelle Angebote...');
 
@@ -86,20 +77,6 @@ export default function App() {
     } finally {
       setLoadingDeals(false);
     }
-  }
-
-      } catch {
-        // Ignoriert Fehler einzelner Märkte
-      }
-    }
-
-    setDeals(foundDeals);
-    setLoadingDeals(false);
-    setDealStatus(
-      foundDeals.length > 0
-        ? `${foundDeals.length} Angebote für PLZ ${plz} geladen`
-        : `Keine Online-Angebote für PLZ ${plz} abrufbar`
-    );
   }
 
   async function addItem(e: React.FormEvent) {
@@ -135,7 +112,6 @@ export default function App() {
     <div style={{ maxWidth: '500px', margin: '0 auto', padding: '20px', fontFamily: 'sans-serif' }}>
       <h2>🛒 Unsere Einkaufsliste</h2>
 
-      {/* PLZ & Laden-Auswahl (Einkaufsmodus) */}
       <div style={{ marginBottom: '20px', padding: '12px', background: '#f0f4f8', borderRadius: '8px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
           <label style={{ fontWeight: 'bold', fontSize: '14px' }}>
@@ -177,7 +153,6 @@ export default function App() {
         </div>
       </div>
 
-      {/* Neues Produkt hinzufügen */}
       <form onSubmit={addItem} style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
         <input
           type="text"
@@ -200,7 +175,6 @@ export default function App() {
         </button>
       </form>
 
-      {/* Liste gruppiert nach Kategorien */}
       {CATEGORIES.map((category) => {
         const categoryItems = items.filter((item) => item.category === category);
         if (categoryItems.length === 0) return null;
@@ -244,7 +218,6 @@ export default function App() {
         );
       })}
 
-      {/* Abgehakte löschen */}
       {items.some((i) => i.is_checked) && (
         <button
           onClick={deleteChecked}
@@ -256,5 +229,3 @@ export default function App() {
     </div>
   );
 }
-
-
