@@ -15,7 +15,7 @@ interface Deal {
 }
 
 const CATEGORIES = ['Obst & Gemüse', 'Kühlregal', 'Trockensortiment', 'Drogerie', 'Sonstiges'];
-const STORES = ['Alle', 'Rewe', 'Lidl', 'Aldi'];
+const STORES = ['Alle', 'ALDI Süd', 'HIT', 'Edeka', 'Netto', 'Rewe'];
 
 export default function App() {
   const [items, setItems] = useState<Item[]>([]);
@@ -93,7 +93,8 @@ export default function App() {
             <button
               key={store}
               onClick={() => setSelectedStore(store)}
-              style={{
+                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+
                 padding: '8px 12px',
                 borderRadius: '6px',
                 border: 'none',
