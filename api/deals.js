@@ -4,7 +4,7 @@ const apiKey = process.env.GEMINI_API_KEY;
 if (!plz) return res.status(400).json({ error: 'PLZ fehlt' });
 if (!apiKey) return res.status(500).json({ error: 'GEMINI_API_KEY fehlt in Vercel' });
 const prompt = `Suche die aktuellen Supermarkt-Angebote dieser Woche fuer die Postleitzahl ${plz} in Deutschland fuer diese 5 Maerkte: ALDI Sued, HIT, Edeka, Netto, Rewe. Antworte ausschliesslich mit einer reinen JSON-Liste ohne Erklaerungen im Format: [{"store_name": "Rewe", "product_name": "Produktname", "price": "1,99 EUR"}]`;
-const endpoint = 'https://'+ 'generativelanguage.'  + 'googleapis.com' + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + apiKey;
+const endpoint = 'https://'+ 'generativelanguage.'  + 'googleapis.com' + '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' + apiKey;
   const response = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
