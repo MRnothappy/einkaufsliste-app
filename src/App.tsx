@@ -66,40 +66,28 @@ export default function App() {
     if (data) setItems(data);
   }
 
-  async function fetchLiveDeals(plz: string) {
+    async function fetchLiveDeals(plz: string) {
     setLoadingDeals(true);
     setDealStatus('Suche aktuelle Angebote...');
-    const foundDeals: Deal[] = [];
 
-    for (const store of STORE_QUERIES) {
-      try {
-        const url = `https://marktguru.de{store.query}&zipCode=${plz}`;
-        const res = await fetch(url, {
-          headers: {
-            'x-clientkey': 'rW+6n+6/1k6/9f6/9f6/9f6/9f6/9f6/9f6/9f6/9f6=',
-            'x-apikey': '8Kk+6n+6/1k6/9f6/9f6/9f6/9f6/9f6/9f6/9f6/9f6=',
-          },
-        });
-        if (!res.ok) continue;
+    try {
+      const res = await fetch(`/api/deals?plz=${plz}`);
+      const data = await res.json();
+      const foundDeals: Deal[] = data.deals || [];
 
-        const data = await res.json();
-        for (const item of data.results || []) {
-          const advertiser = (item.advertiser?.name || '').toLowerCase();
-          if (!advertiser.includes(store.match)) continue;
+      setDeals(foundDeals);
+      setDealStatus(
+        foundDeals.length > 0
+          ? `${foundDeals.length} Angebote für PLZ ${plz} geladen`
+          : `Keine Online-Angebote für PLZ ${plz} gefunden`
+      );
+    } catch {
+      setDealStatus('Fehler beim Laden der Angebote');
+    } finally {
+      setLoadingDeals(false);
+    }
+  }
 
-          const brand = item.brand?.name ? `${item.brand.name} ` : '';
-          const product = item.product?.name || item.description || '';
-          const fullName = `${brand}${product}`.trim();
-          const price = item.price ? `${item.price.toFixed(2).replace('.', ',')} €` : '';
-
-          if (fullName && price) {
-            foundDeals.push({
-              store_name: store.appName,
-              product_name: fullName,
-              price,
-            });
-          }
-        }
       } catch {
         // Ignoriert Fehler einzelner Märkte
       }
