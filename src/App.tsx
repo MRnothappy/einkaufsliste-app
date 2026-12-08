@@ -88,12 +88,12 @@ export default function App() {
         <label style={{ fontWeight: 'bold', display: 'block', marginBottom: '5px' }}>
           Wo kaufst du gerade ein?
         </label>
-        <div style={{ display: 'flex', gap: '8px' }}>
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           {STORES.map((store) => (
             <button
               key={store}
               onClick={() => setSelectedStore(store)}
-                      <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+              style={{
 
                 padding: '8px 12px',
                 borderRadius: '6px',
